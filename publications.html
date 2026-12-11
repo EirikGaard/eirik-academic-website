@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-4258ebc6e39454a5c3913ed59a84828c.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-111a8eaffd7efe7cddcc4d25708d14e9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-9948bdda9890e0b28bdf5392bf17d532.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -136,7 +136,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Publications</h1>
-<p class="subtitle lead">Journal articles and a book chapter, with verified references and direct links.</p>
+<p class="subtitle lead">Journal articles, a book chapter and shorter publications, with verified references and direct links.</p>
 </div>
 
 
@@ -153,14 +153,14 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Journal articles and a book chapter. Search by title, author, journal or year, or browse by research topic.</p>
+<p>Journal articles, a book chapter and shorter publications. Search by title, author, journal or year, or browse by research topic.</p>
 <p><a href="references.bib" class="btn btn-outline-primary" download="references.bib">Download all references (BibTeX)</a></p>
 <div class="publications-toolbar" role="search" aria-label="Filter publications">
 <div><label for="publication-search">Search publications</label><input type="search" id="publication-search" placeholder="Title, author, journal or year" autocomplete="off"></div>
 <div><label for="publication-topic">Research topic</label><select id="publication-topic"><option value="">All topics</option><option>Contracts and institutions</option><option>Finance and banking</option><option>Incentives and labour</option><option>Innovation and information</option></select></div>
 <button type="button" id="publication-reset" class="btn btn-outline-primary">Reset</button>
 </div>
-<p id="publication-count" aria-live="polite">16 publications</p>
+<p id="publication-count" aria-live="polite">17 publications</p>
 <p id="publication-empty" hidden="">No publications match. Try another term or reset the filters.</p>
 <noscript><p>All publications are shown. Enable JavaScript to use the filters.</p></noscript>
 <article class="publication" id="fair-and-square" data-topic="Incentives and labour">
@@ -293,6 +293,20 @@ ul.task-list li input[type="checkbox"] {
 <p class="pub-journal"><em>International Journal of Industrial Organization</em> 14(6), 769–784.</p>
 <div class="pub-links"><a href="https://doi.org/10.1016/0167-7187(96)01012-0">Publisher &amp; abstract</a></div>
 </div></article>
+<section id="shorter-publications" class="publication-group">
+<h2 class="anchored">
+Shorter publications
+</h2>
+<article class="publication" id="kapitalstruktur" data-topic="Contracts and institutions">
+<div class="pub-year">2012</div>
+<div>
+<h3 class="anchored"><a href="https://samfunnsokonomene.no/app/uploads/2019/05/Samfunns%C3%B8konomen-1_2012.pdf#page=50" lang="nb">Kapitalstruktur og rettsbeskyttelse av investorer</a></h3>
+<p class="pub-authors">Eirik Gaard Kristiansen</p>
+<p class="pub-journal"><em>Samfunnsøkonomen</em>, no. 1, pp. 50–51.</p>
+<p class="source-note">Forskningsnytt (in Norwegian).</p>
+<div class="pub-links"><a href="https://samfunnsokonomene.no/app/uploads/2019/05/Samfunns%C3%B8konomen-1_2012.pdf#page=50">Journal full text (PDF, pp. 50–51)</a></div>
+</div></article>
+</section>
 
 
 
@@ -314,6 +328,9 @@ document.addEventListener('DOMContentLoaded', () => {
         (!select.value || entry.dataset.topic === select.value);
       entry.hidden = !matches;
       if (matches) shown++;
+    }
+    for (const group of document.querySelectorAll('.publication-group')) {
+      group.hidden = ![...group.querySelectorAll('.publication')].some(entry => !entry.hidden);
     }
     count.textContent = `${shown} of ${entries.length} publications`;
     empty.hidden = shown > 0;
